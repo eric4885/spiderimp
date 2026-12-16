@@ -698,6 +698,49 @@ document.getElementById('daily-btn').onclick = function(e) {
 bindDifficultyPicker();
 setMenuDifficulty(getDifficultyFromUrl() || '2');
 
+function parseEmbedFlags() {
+	var q = window.location.search;
+	return {
+		embed: /(?:^|[?&])embed=1(?:&|$)/.test(q),
+		autostart: /(?:^|[?&])autostart=1(?:&|$)/.test(q),
+		daily: /(?:^|[?&])daily=1(?:&|$)/.test(q),
+		scores: /(?:^|[?&])scores=1(?:&|$)/.test(q)
+	};
+}
+
+function applyEmbedMode() {
+	var flags = parseEmbedFlags();
+	if (!flags.embed) {
+		return;
+	}
+	document.body.classList.add('embed-mode');
+	var seo = document.getElementById('seo-content');
+	if (seo) {
+		seo.style.display = 'none';
+	}
+	var fromUrl = getDifficultyFromUrl();
+	if (fromUrl) {
+		setMenuDifficulty(fromUrl);
+	}
+	if (flags.scores) {
+		var mode = menuDifficulty || '2';
+		setMenuMode(true);
+		scoreBoardMode = mode;
+		setActiveScoreTab(scoreBoardMode);
+		HighScores(scoreBoardMode);
+		scoreBoard.style.display = 'block';
+		document.getElementById('scoreBoard-shadow').classList.add('visible');
+		return;
+	}
+	if (flags.autostart || flags.daily) {
+		if (flags.daily) {
+			beginDailyChallengeFromMenu();
+		} else {
+			beginNewGameFromMenu();
+		}
+	}
+}
+
 cardDeckEl.onclick = function(e) {
 	var t = e.target;
 	while (t && t !== this && !(t.classList && t.classList.contains('card'))) {
@@ -1141,6 +1184,7 @@ migrateLegacyScores();
 HighScores('1');
 refreshResumeButton();
 scaleGameStage();
+applyEmbedMode();
 
 function UpdateScore() {
 	if (typeof Storage === 'undefined') {

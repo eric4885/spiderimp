@@ -1287,6 +1287,32 @@ ol#high-scores li:after {
 	overflow-x: hidden;
 }
 
+/* GeFeiSites / parent-page embed: game only, no SEO shell */
+body.embed-mode {
+	overflow: hidden;
+	background: url(../images/background.png) #468a5d;
+}
+body.embed-mode.menu-mode {
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+body.embed-mode .site-footer,
+body.embed-mode #seo-content,
+body.embed-mode .start-form-scroll-hint {
+	display: none !important;
+}
+body.embed-mode .start-form {
+	max-height: 100vh;
+	overflow: auto;
+}
+body.embed-mode.playing .start-form {
+	display: none !important;
+}
+body.embed-mode #faq,
+body.embed-mode .faq-shadow {
+	display: none !important;
+}
+
 .seo-content {
 	position: relative;
 	z-index: 1;
