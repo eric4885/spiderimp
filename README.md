@@ -2,7 +2,15 @@
 
 **Play now:** [https://spiderimp.com/](https://spiderimp.com/)
 
-Free browser Spider Solitaire — **no download**, no signup, no ads.  
+## Spider Imp at a glance
+
+- Free online Spider Solitaire: 1, 2 and 4 suits — no download, no sign-up
+- Daily Challenge: same deal for everyone, per day and per difficulty
+- Undo, hints, best scores and unfinished deals stored locally in the browser
+- Rules, strategy and troubleshooting guides: [spiderimp.com/guides](https://spiderimp.com/guides)
+- Spider Imp is an independent site, not affiliated with Microsoft
+
+Free browser Spider Solitaire — **no download**, no signup, no ads on the main play experience.  
 Recommended default: **2 suits**. Also 1 suit (beginner) and 4 suits (expert).
 
 - Windows 11 alternative (classic Solitaire missing?): [Get Spider Solitaire back](https://spiderimp.com/windows-spider-solitaire)
