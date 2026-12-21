@@ -556,6 +556,7 @@ function scaleGameStage() {
 	var landscape = vw >= vh;
 	var shortPlay = vh < 520;
 	var narrowPlay = vw < 720;
+	var embedPlay = document.body.classList.contains('embed-mode');
 	// Phone landscape: always use the compact chrome layout
 	var landscapePlay = landscape && (shortPlay || vw < 1100);
 
@@ -594,8 +595,14 @@ function scaleGameStage() {
 	} else if (shortPlay) {
 		designH = 560;
 	}
+	if (embedPlay && narrowPlay) {
+		designH = shortPlay || vh < 540 ? 420 : 480;
+	}
 
 	var padX = narrowPlay ? 4 : 12;
+	if (embedPlay && narrowPlay) {
+		padX = 2;
+	}
 	var scaleW = (vw - padX * 2) / 1000;
 	var availH = Math.max(120, vh - topChrome - bottomChrome);
 	var scaleH = availH / designH;

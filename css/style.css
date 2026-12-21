@@ -1313,6 +1313,60 @@ body.embed-mode .faq-shadow {
 	display: none !important;
 }
 
+/* Parent-page iframe: single-row HUD so the board gets vertical space */
+body.embed-mode.playing.narrow-play .game-topbar,
+body.embed-mode.playing.short-play .game-topbar {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2px 6px;
+	padding: 4px 6px;
+	max-height: 76px;
+	overflow: hidden;
+}
+
+body.embed-mode.playing.narrow-play .topbar-left,
+body.embed-mode.playing.short-play .topbar-left {
+	flex: 0 1 auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	justify-content: center;
+}
+
+body.embed-mode.playing.narrow-play .game-hud,
+body.embed-mode.playing.short-play .game-hud {
+	flex: 1 1 100%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px 8px;
+	max-width: 100%;
+}
+
+body.embed-mode.playing.narrow-play .progress-badges span,
+body.embed-mode.playing.short-play .progress-badges span {
+	font-size: 10px;
+	padding: 2px 6px;
+}
+
+body.embed-mode.playing.narrow-play .sound-control .volume-slider,
+body.embed-mode.playing.short-play .sound-control .volume-slider {
+	width: 56px;
+}
+
+body.embed-mode.playing.narrow-play .playfield,
+body.embed-mode.playing.short-play .playfield {
+	top: var(--playfield-top, 52px);
+}
+
+@media (max-width: 720px) {
+	body.embed-mode.playing .playfield {
+		top: var(--playfield-top, 52px) !important;
+	}
+}
+
 .seo-content {
 	position: relative;
 	z-index: 1;
