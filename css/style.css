@@ -904,7 +904,18 @@ input[type=radio] {
 
 
 .backlight {
-	box-shadow: 0 0 20px 5px yellow;
+	box-shadow: 0 0 16px 4px #ffe082, 0 0 0 2px rgba(255, 224, 130, 0.9);
+}
+
+.column.hint-target-col::before {
+	box-shadow: 0 0 14px 3px rgba(232, 197, 71, 0.95);
+	border-color: #ffe082;
+}
+
+.source.stock-pulse {
+	filter: brightness(1.15);
+	transform: scale(1.04);
+	transition: transform 0.12s ease, filter 0.12s ease;
 }
 
 .ghost {
@@ -1717,11 +1728,13 @@ body.embed-mode.playing .game-topbar {
 	max-width: 100%;
 	display: flex !important;
 	flex-direction: row !important;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 4px 8px;
-	padding: 4px 8px;
+	gap: 4px 6px;
+	padding: 3px 6px;
+	max-height: 46px;
+	overflow: hidden;
 	transform: none !important;
 	pointer-events: auto;
 	background: linear-gradient(180deg, rgba(0, 20, 14, 0.82), rgba(0, 20, 14, 0.35));
@@ -1736,11 +1749,12 @@ body.embed-mode.playing .topbar-left {
 body.embed-mode.playing .game-hud {
 	flex: 1 1 auto;
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
 	justify-content: flex-end;
-	gap: 4px 8px;
+	gap: 3px 6px;
 	min-width: 0;
+	overflow: hidden;
 }
 
 body.embed-mode.playing #game-stage {
@@ -1836,6 +1850,47 @@ body.embed-mode.playing .control-panel button {
 	body.embed-mode.playing .control-panel button {
 		height: 36px;
 		font-size: 11px;
+	}
+}
+
+body.embed-mode .start-form,
+body.embed-mode .score-board,
+body.embed-mode .stats-board {
+	background: rgba(12, 38, 28, 0.96);
+	border-color: rgba(232, 197, 71, 0.45);
+	color: #f4f0e6;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+body.embed-mode .start-form-brand,
+body.embed-mode .score-board h2,
+body.embed-mode .stats-board h2 {
+	color: #e8c547;
+}
+
+body.embed-mode .start-form .btn-play {
+	background: linear-gradient(180deg, #e8c547, #c9a227);
+	color: #14221c;
+}
+
+@media (max-width: 640px) {
+	body.embed-mode.playing .sound-control .volume-slider {
+		display: none;
+	}
+
+	body.embed-mode.playing .progress-badges {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: 3px;
+	}
+
+	body.embed-mode.playing .topbar-left {
+		flex-shrink: 1;
+		min-width: 0;
+	}
+
+	body.embed-mode.playing .game-hud {
+		flex-shrink: 0;
 	}
 }
 

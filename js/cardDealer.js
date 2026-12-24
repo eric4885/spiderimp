@@ -117,14 +117,24 @@ function CardDealer() {
 			return false;
 		}
 
+		var targetCol = find[1].classList && find[1].classList.contains('column')
+			? find[1]
+			: find[1].closest('.column');
 		find[0].classList.add('backlight');
-		setTimeout(function() {
-			find[1].classList.add('backlight');
-		}, 200);
+		if (targetCol) {
+			targetCol.classList.add('hint-target-col');
+		} else {
+			setTimeout(function() {
+				find[1].classList.add('backlight');
+			}, 200);
+		}
 		setTimeout(function() {
 			find[0].classList.remove('backlight');
 			find[1].classList.remove('backlight');
-		}, 1500);
+			if (targetCol) {
+				targetCol.classList.remove('hint-target-col');
+			}
+		}, 1800);
 
 		function search(position) {
 			for (var i = position; i < allCards.length; i++) {

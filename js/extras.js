@@ -600,7 +600,10 @@ function scaleGameStage() {
 		designH = 560;
 	}
 	if (embedPlay && narrowPlay) {
-		designH = shortPlay || vh < 540 ? 420 : 480;
+		designH = shortPlay || vh < 540 ? 400 : 450;
+	}
+	if (embedPlay && vw < 420) {
+		designH = Math.min(designH, 380);
 	}
 
 	var padX = narrowPlay ? 4 : 12;

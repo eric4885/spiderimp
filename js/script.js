@@ -570,6 +570,17 @@ function refreshResumeButton() {
 	btn.style.display = '';
 }
 
+function openScoreBoardOverlay(mode) {
+	scoreBoardMode = String(mode || currentMode || menuDifficulty || '2');
+	setActiveScoreTab(scoreBoardMode);
+	HighScores(scoreBoardMode);
+	scoreBoard.style.display = 'block';
+	document.getElementById('scoreBoard-shadow').classList.add('visible');
+	if (cardDeck) {
+		pauseGameTimer();
+	}
+}
+
 function tryDealStock(e) {
 	if (!cardDeck || gamePaused) {
 		return;
@@ -584,7 +595,15 @@ function tryDealStock(e) {
 		return;
 	}
 	UndoHistory.pushNow();
-	dealer.delivery(10, true, true);
+	var stock = document.querySelector('.source');
+	if (stock) {
+		stock.classList.add('stock-pulse');
+		setTimeout(function() {
+			stock.classList.remove('stock-pulse');
+		}, 220);
+	}
+	var animateDeal = !document.body.classList.contains('embed-mode');
+	dealer.delivery(10, true, animateDeal);
 	applyColumnHeights();
 	noOfMoves++;
 	moves.innerHTML = noOfMoves;
@@ -723,13 +742,10 @@ function applyEmbedMode() {
 		setMenuDifficulty(fromUrl);
 	}
 	if (flags.scores) {
-		var mode = menuDifficulty || '2';
-		setMenuMode(true);
-		scoreBoardMode = mode;
-		setActiveScoreTab(scoreBoardMode);
-		HighScores(scoreBoardMode);
-		scoreBoard.style.display = 'block';
-		document.getElementById('scoreBoard-shadow').classList.add('visible');
+		openScoreBoardOverlay(menuDifficulty || '2');
+		if (!cardDeck) {
+			setMenuMode(true);
+		}
 		return;
 	}
 	if (flags.autostart || flags.daily) {
@@ -817,6 +833,9 @@ document.querySelector('.btn-hint').onclick = function(e) {
 		return;
 	}
 	var found = dealer.hint(allCards, allPlaces, cardDeck.selectors);
+	if (found) {
+		dealer.showMessage('Hint: move the glowing card to the highlighted column', e.pageX - 120, Math.max(24, e.pageY - 100));
+	}
 	if (!found) {
 		if (cardDeckEl.children.length) {
 			dealer.showMessage('No tableau moves — try Deal', e.pageX - 80, e.pageY - 80);
@@ -1037,15 +1056,28 @@ document.addEventListener('keydown', function(e) {
 });
 
 document.querySelector('#high-score-btn').onclick = function() {
-	scoreBoardMode = getSelectedDifficulty();
-	setActiveScoreTab(scoreBoardMode);
-	HighScores(scoreBoardMode);
-	scoreBoard.style.display = 'block';
-	document.getElementById('scoreBoard-shadow').classList.add('visible');
-	if (cardDeck) {
-		pauseGameTimer();
-	}
+	openScoreBoardOverlay(getSelectedDifficulty());
 };
+
+var PARENT_ORIGINS = {
+	'https://spiderimp.com': 1,
+	'https://www.spiderimp.com': 1,
+	'http://localhost': 1,
+	'http://127.0.0.1': 1
+};
+
+window.addEventListener('message', function(ev) {
+	if (!ev.data || typeof ev.data.type !== 'string') {
+		return;
+	}
+	var origin = ev.origin || '';
+	if (!PARENT_ORIGINS[origin] && origin.indexOf('spiderimp.com') === -1 && origin.indexOf('workers.dev') === -1) {
+		return;
+	}
+	if (ev.data.type === 'spiderimp-open-scores') {
+		openScoreBoardOverlay(ev.data.suits || currentMode || menuDifficulty);
+	}
+});
 
 document.getElementById('stats-btn').onclick = function() {
 	statsMode = getSelectedDifficulty();
