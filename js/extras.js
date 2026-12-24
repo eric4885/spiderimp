@@ -587,6 +587,10 @@ function scaleGameStage() {
 	} else {
 		bottomChrome = landscapePlay ? 32 : shortPlay ? 42 : 64;
 	}
+	if (embedPlay && document.body.classList.contains('playing')) {
+		topChrome = 0;
+		bottomChrome = 0;
+	}
 
 	// Design height: stock row + tableau. Landscape uses a much shorter stock strip.
 	var designH = 620;
@@ -601,10 +605,14 @@ function scaleGameStage() {
 
 	var padX = narrowPlay ? 4 : 12;
 	if (embedPlay && narrowPlay) {
-		padX = 2;
+		padX = 0;
 	}
 	var scaleW = (vw - padX * 2) / 1000;
 	var availH = Math.max(120, vh - topChrome - bottomChrome);
+	var stageEl = document.getElementById('game-stage');
+	if (embedPlay && stageEl && stageEl.offsetHeight) {
+		availH = Math.max(120, stageEl.clientHeight - 4);
+	}
 	var scaleH = availH / designH;
 	var scale = Math.min(scaleW, scaleH, 1.15);
 	if (!isFinite(scale) || scale <= 0) {
@@ -619,6 +627,9 @@ function scaleGameStage() {
 	scale = Math.max(0.28, Math.min(1.15, scale));
 
 	var uiScale = Math.max(0.55, Math.min(1, landscapePlay ? Math.min(scale, 0.78) : shortPlay ? Math.min(scale, 0.88) : scale));
+	if (embedPlay) {
+		uiScale = 1;
+	}
 	document.documentElement.style.setProperty('--board-scale', String(scale));
 	document.documentElement.style.setProperty('--ui-scale', String(uiScale));
 	document.documentElement.style.setProperty('--playfield-top', topChrome + 'px');

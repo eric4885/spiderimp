@@ -1674,19 +1674,168 @@ body.compact-ui .site-footer {
 		max-width: 100%;
 	}
 
-	.game-topbar {
+	body:not(.embed-mode) .game-topbar {
 		flex-direction: column;
 		align-items: stretch;
 		transform-origin: top center;
 	}
 
-	.topbar-left,
-	.game-hud {
+	body:not(.embed-mode) .topbar-left,
+	body:not(.embed-mode) .game-hud {
 		justify-content: center;
 	}
 
-	body.playing .playfield {
+	body:not(.embed-mode).playing .playfield {
 		top: 92px;
+	}
+}
+
+/* Embed in spiderimp.com iframe: column flex shell, board centered in middle */
+body.embed-mode {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding-inline: 0;
+	box-sizing: border-box;
+}
+
+body.embed-mode.playing {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 100%;
+	height: 100vh;
+	height: 100dvh;
+	min-height: 0;
+	overflow: hidden;
+}
+
+body.embed-mode.playing .game-topbar {
+	position: relative;
+	flex: 0 0 auto;
+	width: 100%;
+	max-width: 100%;
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 8px;
+	padding: 4px 8px;
+	transform: none !important;
+	pointer-events: auto;
+	background: linear-gradient(180deg, rgba(0, 20, 14, 0.82), rgba(0, 20, 14, 0.35));
+}
+
+body.embed-mode.playing .topbar-left {
+	flex: 0 1 auto;
+	flex-wrap: nowrap;
+	gap: 4px;
+}
+
+body.embed-mode.playing .game-hud {
+	flex: 1 1 auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 4px 8px;
+	min-width: 0;
+}
+
+body.embed-mode.playing #game-stage {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	left: auto;
+	right: auto;
+	top: auto;
+	bottom: auto;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	pointer-events: auto;
+	background: transparent;
+}
+
+body.embed-mode.playing .playfield {
+	position: relative;
+	left: auto;
+	top: auto;
+	margin: 0 auto;
+	transform: scale(var(--board-scale, 1));
+	transform-origin: center center;
+}
+
+body.embed-mode.playing .control-panel {
+	position: relative;
+	flex: 0 0 auto;
+	left: auto;
+	bottom: auto;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	transform: none !important;
+	border-radius: 0;
+	border-left: 0;
+	border-right: 0;
+	padding: 6px 8px;
+	box-sizing: border-box;
+	display: flex !important;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px;
+	opacity: 1;
+}
+
+body.embed-mode.playing .control-panel button {
+	flex: 1 1 0;
+	width: auto;
+	min-width: 0;
+	max-width: none;
+	height: 40px;
+	margin: 0;
+	font-size: 12px;
+	padding: 0 4px;
+}
+
+@media (max-width: 600px) {
+	body.embed-mode.playing .game-topbar {
+		flex-wrap: nowrap;
+		padding: 4px 6px;
+		gap: 4px;
+	}
+
+	body.embed-mode.playing .timer,
+	body.embed-mode.playing .score,
+	body.embed-mode.playing .btn-pause,
+	body.embed-mode.playing .mode-badge {
+		font-size: 11px;
+		padding: 3px 6px;
+	}
+
+	body.embed-mode.playing .progress-badges span {
+		font-size: 10px;
+		padding: 2px 5px;
+	}
+
+	body.embed-mode.playing .sound-control .volume-slider {
+		width: 48px;
+	}
+
+	body.embed-mode.playing .control-panel {
+		height: auto;
+		min-height: 44px;
+		padding: 4px 6px;
+	}
+
+	body.embed-mode.playing .control-panel button {
+		height: 36px;
+		font-size: 11px;
 	}
 }
 
