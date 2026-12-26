@@ -1324,58 +1324,66 @@ body.embed-mode .faq-shadow {
 	display: none !important;
 }
 
-/* Parent-page iframe: single-row HUD so the board gets vertical space */
+/* Parent iframe: keep HUD one row (must not re-enable wrap from legacy narrow-play rules) */
 body.embed-mode.playing.narrow-play .game-topbar,
 body.embed-mode.playing.short-play .game-topbar {
-	flex-direction: row;
-	flex-wrap: wrap;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
 	align-items: center;
 	justify-content: space-between;
-	gap: 2px 6px;
-	padding: 4px 6px;
-	max-height: 76px;
+	gap: 2px 4px;
+	padding: 3px 5px;
+	max-height: 42px !important;
 	overflow: hidden;
 }
 
 body.embed-mode.playing.narrow-play .topbar-left,
 body.embed-mode.playing.short-play .topbar-left {
 	flex: 0 1 auto;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-	justify-content: center;
+	flex-wrap: nowrap;
+	gap: 3px;
+	min-width: 0;
 }
 
 body.embed-mode.playing.narrow-play .game-hud,
 body.embed-mode.playing.short-play .game-hud {
-	flex: 1 1 100%;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 4px 8px;
-	max-width: 100%;
+	flex: 1 1 auto !important;
+	flex-wrap: nowrap !important;
+	justify-content: flex-end;
+	gap: 2px 4px;
+	min-width: 0;
+}
+
+body.embed-mode.playing.narrow-play #mode-badge,
+body.embed-mode.playing.short-play #mode-badge {
+	display: none !important;
 }
 
 body.embed-mode.playing.narrow-play .progress-badges span,
 body.embed-mode.playing.short-play .progress-badges span {
-	font-size: 10px;
-	padding: 2px 6px;
+	font-size: 9px;
+	padding: 2px 4px;
+	white-space: nowrap;
 }
 
-body.embed-mode.playing.narrow-play .sound-control .volume-slider,
-body.embed-mode.playing.short-play .sound-control .volume-slider {
-	width: 56px;
+body.embed-mode.playing.narrow-play .btn-pause,
+body.embed-mode.playing.short-play .btn-pause {
+	font-size: 10px;
+	padding: 2px 5px;
+	min-width: 0;
+}
+
+body.embed-mode.playing.narrow-play .timer label:first-child,
+body.embed-mode.playing.narrow-play .score label:first-child,
+body.embed-mode.playing.short-play .timer label:first-child,
+body.embed-mode.playing.short-play .score label:first-child {
+	display: none;
 }
 
 body.embed-mode.playing.narrow-play .playfield,
-body.embed-mode.playing.short-play .playfield {
-	top: var(--playfield-top, 52px);
-}
-
-@media (max-width: 720px) {
-	body.embed-mode.playing .playfield {
-		top: var(--playfield-top, 52px) !important;
-	}
+body.embed-mode.playing.short-play .playfield,
+body.embed-mode.playing .playfield {
+	top: auto !important;
 }
 
 .seo-content {
@@ -1767,11 +1775,12 @@ body.embed-mode.playing #game-stage {
 	top: auto;
 	bottom: auto;
 	display: flex !important;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: center;
 	overflow: hidden;
 	pointer-events: auto;
 	background: transparent;
+	padding-bottom: 2px;
 }
 
 body.embed-mode.playing .playfield {
@@ -1780,7 +1789,7 @@ body.embed-mode.playing .playfield {
 	top: auto;
 	margin: 0 auto;
 	transform: scale(var(--board-scale, 1));
-	transform-origin: center center;
+	transform-origin: center bottom;
 }
 
 body.embed-mode.playing .control-panel {
@@ -1892,5 +1901,32 @@ body.embed-mode .start-form .btn-play {
 	body.embed-mode.playing .game-hud {
 		flex-shrink: 0;
 	}
+}
+
+body.embed-mode .app-modal-box,
+body.embed-mode .pause-box {
+	background: rgba(12, 38, 28, 0.98);
+	border: 2px solid rgba(232, 197, 71, 0.55);
+	border-radius: 14px;
+	box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+body.embed-mode #app-modal-text,
+body.embed-mode .pause-title,
+body.embed-mode .pause-hint {
+	color: #f4f0e6;
+	font-family: inherit;
+}
+
+body.embed-mode .pause-hint {
+	opacity: 0.82;
+}
+
+body.embed-mode .daily-status {
+	color: rgba(244, 240, 230, 0.9);
+}
+
+body.embed-mode .start-form-scroll-hint {
+	color: rgba(244, 240, 230, 0.55);
 }
 

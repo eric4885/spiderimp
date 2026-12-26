@@ -600,10 +600,10 @@ function scaleGameStage() {
 		designH = 560;
 	}
 	if (embedPlay && narrowPlay) {
-		designH = shortPlay || vh < 540 ? 400 : 450;
+		designH = shortPlay || vh < 540 ? 340 : 380;
 	}
 	if (embedPlay && vw < 420) {
-		designH = Math.min(designH, 380);
+		designH = Math.min(designH, 300);
 	}
 
 	var padX = narrowPlay ? 4 : 12;
@@ -616,6 +616,9 @@ function scaleGameStage() {
 	if (embedPlay && stageEl && stageEl.offsetHeight) {
 		availH = Math.max(120, stageEl.clientHeight - 4);
 	}
+	if (embedPlay && !narrowPlay && stageEl && stageEl.clientHeight) {
+		designH = Math.min(500, Math.max(360, availH * 0.92));
+	}
 	var scaleH = availH / designH;
 	var scale = Math.min(scaleW, scaleH, 1.15);
 	if (!isFinite(scale) || scale <= 0) {
@@ -623,6 +626,11 @@ function scaleGameStage() {
 	}
 	// Never wider than the screen (old 0.42 floor clipped first/last columns on phones).
 	scale = Math.min(scale, scaleW);
+	if (embedPlay && vw < 520 && scaleW > scaleH * 1.02) {
+		var widthScale = Math.min(scaleW, scaleH * 1.12);
+		scale = Math.max(scale, widthScale);
+		scale = Math.min(scale, scaleW);
+	}
 	// In landscape, prefer fitting height even if sides get a little empty space
 	if (landscapePlay) {
 		scale = Math.min(scale, scaleH);
@@ -650,6 +658,36 @@ function scaleGameStage() {
 }
 
 function refineGameStageScale() {
+	if (document.body.classList.contains('embed-mode') && document.body.classList.contains('playing')) {
+		var pf = document.getElementById('playfield');
+		var panel = document.querySelector('.control-panel');
+		var vw = window.innerWidth;
+		if (window.visualViewport) {
+			vw = Math.min(vw, window.visualViewport.width);
+		}
+		if (!pf || !panel || pf.offsetParent === null) {
+			return;
+		}
+		var rect = pf.getBoundingClientRect();
+		var cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--board-scale')) || 1;
+		var panelTop = panel.getBoundingClientRect().top;
+		if (rect.width > vw - 4) {
+			var nextW = Math.min(cur, cur * ((vw - 6) / rect.width));
+			if (Math.abs(nextW - cur) > 0.005) {
+				document.documentElement.style.setProperty('--board-scale', String(nextW));
+			}
+		}
+		if (rect.bottom > panelTop - 2 && rect.height > 0) {
+			var shrink = (panelTop - rect.top - 4) / rect.height;
+			if (shrink > 0.5 && shrink < cur) {
+				var nextH = Math.max(0.28, Math.min(cur, cur * shrink));
+				if (Math.abs(nextH - cur) > 0.005) {
+					document.documentElement.style.setProperty('--board-scale', String(nextH));
+				}
+			}
+		}
+		return;
+	}
 	var topbar = document.getElementById('game-topbar');
 	var panel = document.querySelector('.control-panel');
 	var vh = window.innerHeight;
