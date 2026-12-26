@@ -1377,7 +1377,10 @@ body.embed-mode.playing.narrow-play .timer label:first-child,
 body.embed-mode.playing.narrow-play .score label:first-child,
 body.embed-mode.playing.short-play .timer label:first-child,
 body.embed-mode.playing.short-play .score label:first-child {
-	display: none;
+	display: inline;
+	font-size: 9px;
+	opacity: 0.92;
+	margin-right: 1px;
 }
 
 body.embed-mode.playing.narrow-play .playfield,
@@ -1775,12 +1778,11 @@ body.embed-mode.playing #game-stage {
 	top: auto;
 	bottom: auto;
 	display: flex !important;
-	align-items: flex-end;
+	align-items: center;
 	justify-content: center;
 	overflow: hidden;
 	pointer-events: auto;
 	background: transparent;
-	padding-bottom: 2px;
 }
 
 body.embed-mode.playing .playfield {
@@ -1789,7 +1791,7 @@ body.embed-mode.playing .playfield {
 	top: auto;
 	margin: 0 auto;
 	transform: scale(var(--board-scale, 1));
-	transform-origin: center bottom;
+	transform-origin: center center;
 }
 
 body.embed-mode.playing .control-panel {
@@ -1824,6 +1826,34 @@ body.embed-mode.playing .control-panel button {
 	margin: 0;
 	font-size: 12px;
 	padding: 0 4px;
+}
+
+body.embed-mode .control-panel .btnFaq {
+	display: none !important;
+}
+
+body.embed-mode .message.message-embed {
+	left: 50%;
+	right: auto;
+	top: 48px;
+	transform: translateX(-50%);
+	max-width: calc(100vw - 16px);
+	text-align: center;
+	font-size: 13px;
+	line-height: 1.35;
+	white-space: normal;
+}
+
+body.embed-mode.menu-mode {
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+body.embed-mode .start-form.start-form-visible {
+	max-height: calc(100dvh - 12px);
+	overflow-y: auto;
+	margin: 8px auto 16px;
+	padding-bottom: 22px;
 }
 
 @media (max-width: 600px) {

@@ -846,6 +846,10 @@ document.querySelector('.btn-hint').onclick = function(e) {
 };
 
 document.querySelector('.btnFaq').onclick = function() {
+	if (document.body.classList.contains('embed-mode')) {
+		window.open('https://spiderimp.com/faq', '_blank', 'noopener,noreferrer');
+		return;
+	}
 	pauseGameTimer();
 	dealer.showFaq();
 };

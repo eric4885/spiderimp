@@ -599,13 +599,6 @@ function scaleGameStage() {
 	} else if (shortPlay) {
 		designH = 560;
 	}
-	if (embedPlay && narrowPlay) {
-		designH = shortPlay || vh < 540 ? 340 : 380;
-	}
-	if (embedPlay && vw < 420) {
-		designH = Math.min(designH, 300);
-	}
-
 	var padX = narrowPlay ? 4 : 12;
 	if (embedPlay && narrowPlay) {
 		padX = 0;
@@ -614,25 +607,46 @@ function scaleGameStage() {
 	var availH = Math.max(120, vh - topChrome - bottomChrome);
 	var stageEl = document.getElementById('game-stage');
 	if (embedPlay && stageEl && stageEl.offsetHeight) {
-		availH = Math.max(120, stageEl.clientHeight - 4);
+		availH = Math.max(120, stageEl.clientHeight - 2);
 	}
-	if (embedPlay && !narrowPlay && stageEl && stageEl.clientHeight) {
-		designH = Math.min(500, Math.max(360, availH * 0.92));
+	var scale;
+	var embedPlaying = embedPlay && document.body.classList.contains('playing');
+	if (embedPlaying) {
+		designH = narrowPlay ? 380 : 480;
+		if (vw < 420) {
+			designH = 340;
+		}
+		scale = Math.min(scaleW, availH / designH, 1.2);
+		while (designH > 280 && scale + 0.008 < scaleW) {
+			var nextH = designH - 16;
+			var tryScale = Math.min(scaleW, availH / nextH, 1.2);
+			if (tryScale <= scale + 0.002) {
+				break;
+			}
+			designH = nextH;
+			scale = tryScale;
+		}
+	} else {
+		if (embedPlay && narrowPlay) {
+			designH = shortPlay || vh < 540 ? 340 : 380;
+		}
+		if (embedPlay && vw < 420) {
+			designH = Math.min(designH, 300);
+		}
 	}
 	var scaleH = availH / designH;
-	var scale = Math.min(scaleW, scaleH, 1.15);
+	if (!embedPlaying) {
+		scale = Math.min(scaleW, scaleH, 1.15);
+	} else if (!isFinite(scale) || scale <= 0) {
+		scale = Math.max(0.28, Math.min(scaleW, scaleH));
+	}
 	if (!isFinite(scale) || scale <= 0) {
 		scale = Math.max(0.28, scaleW);
 	}
 	// Never wider than the screen (old 0.42 floor clipped first/last columns on phones).
 	scale = Math.min(scale, scaleW);
-	if (embedPlay && vw < 520 && scaleW > scaleH * 1.02) {
-		var widthScale = Math.min(scaleW, scaleH * 1.12);
-		scale = Math.max(scale, widthScale);
-		scale = Math.min(scale, scaleW);
-	}
 	// In landscape, prefer fitting height even if sides get a little empty space
-	if (landscapePlay) {
+	if (landscapePlay && !embedPlaying) {
 		scale = Math.min(scale, scaleH);
 	}
 	scale = Math.max(0.28, Math.min(1.15, scale));
