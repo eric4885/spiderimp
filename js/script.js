@@ -835,7 +835,11 @@ document.querySelector('.btn-hint').onclick = function(e) {
 	}
 	var found = dealer.hint(allCards, allPlaces, cardDeck.selectors);
 	if (found) {
-		dealer.showMessage('Hint: move the glowing card to the highlighted column', e.pageX - 120, Math.max(24, e.pageY - 100));
+		var hintMsg =
+			document.body.classList.contains('embed-mode') && window.innerWidth < 520
+				? 'Move the glowing card to the highlighted column'
+				: 'Hint: move the glowing card to the highlighted column';
+		dealer.showMessage(hintMsg, e.pageX - 120, Math.max(24, e.pageY - 100));
 	}
 	if (!found) {
 		if (cardDeckEl.children.length) {

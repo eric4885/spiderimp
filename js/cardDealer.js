@@ -179,16 +179,13 @@ function CardDealer() {
 		var x = typeof left === 'number' ? left : vw / 2 - 120;
 		var y = typeof top === 'number' ? top : 80;
 		if (document.body.classList.contains('embed-mode')) {
-			x = Math.max(8, vw / 2 - 130);
-			y = 50;
 			el.classList.add('message-embed');
 		} else {
 			x = Math.max(10, Math.min(x, vw - 260));
 			y = Math.max(10, Math.min(y, window.innerHeight - 60));
+			el.style.left = x + 'px';
+			el.style.top = y + 'px';
 		}
-
-		el.style.left = x + 'px';
-		el.style.top = y + 'px';
 		document.body.appendChild(el);
 		setTimeout(function() {
 			if (el.parentNode) {

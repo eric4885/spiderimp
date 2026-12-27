@@ -1717,6 +1717,7 @@ html.embed-root,
 html.embed-root body.embed-mode {
 	width: 100%;
 	max-width: 100%;
+	height: 100%;
 	overflow-x: hidden;
 }
 
@@ -1733,9 +1734,9 @@ body.embed-mode.playing {
 	flex-direction: column;
 	width: 100%;
 	max-width: 100%;
-	height: 100vh;
-	height: 100dvh;
+	height: 100%;
 	min-height: 0;
+	max-height: 100dvh;
 	overflow: hidden;
 }
 
@@ -1794,7 +1795,7 @@ body.embed-mode.playing .game-hud {
 
 body.embed-mode.playing #game-stage {
 	position: relative;
-	flex: 0 0 auto;
+	flex: 1 1 auto;
 	width: 100%;
 	min-height: 0;
 	height: auto;
@@ -1803,7 +1804,7 @@ body.embed-mode.playing #game-stage {
 	top: auto;
 	bottom: auto;
 	display: flex !important;
-	align-items: flex-start;
+	align-items: center;
 	justify-content: center;
 	overflow: hidden;
 	pointer-events: auto;
@@ -1811,17 +1812,15 @@ body.embed-mode.playing #game-stage {
 	padding-top: 0;
 }
 
-body.embed-mode.playing .control-panel {
-	margin-top: auto;
-}
-
 body.embed-mode.playing .playfield {
 	position: relative;
-	left: auto;
+	left: 50%;
 	top: auto;
-	margin: 0 auto;
-	transform: scale(var(--board-scale, 1));
-	transform-origin: top center;
+	width: 1000px;
+	max-width: none;
+	margin: 0;
+	transform: translateX(-50%) scale(var(--board-scale, 1));
+	transform-origin: center center;
 }
 
 body.embed-mode.playing .control-panel {
@@ -1863,15 +1862,19 @@ body.embed-mode .control-panel .btnFaq {
 }
 
 body.embed-mode .message.message-embed {
-	left: 50%;
-	right: auto;
-	top: 48px;
-	transform: translateX(-50%);
-	max-width: calc(100vw - 16px);
+	position: fixed;
+	left: 8px !important;
+	right: 8px;
+	top: 44px !important;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	transform: none;
 	text-align: center;
-	font-size: 13px;
+	font-size: 12px;
 	line-height: 1.35;
 	white-space: normal;
+	box-sizing: border-box;
 }
 
 body.embed-mode.menu-mode {
@@ -1880,10 +1883,27 @@ body.embed-mode.menu-mode {
 }
 
 body.embed-mode .start-form.start-form-visible {
-	max-height: calc(100dvh - 12px);
+	max-height: calc(100dvh - 8px);
 	overflow-y: auto;
-	margin: 8px auto 16px;
-	padding-bottom: 22px;
+	margin: 6px auto 10px;
+	padding: 12px 14px 20px;
+	padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+body.embed-mode .start-form-scroll-hint {
+	display: none !important;
+}
+
+body.embed-mode .start-form .btn-daily,
+body.embed-mode .start-form .btn-scores {
+	width: auto;
+	max-width: 100%;
+	min-height: 40px;
+}
+
+body.embed-mode .start-form-actions-primary,
+body.embed-mode .start-form-actions-secondary {
+	gap: 8px;
 }
 
 @media (max-width: 600px) {

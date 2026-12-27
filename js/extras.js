@@ -256,7 +256,7 @@ function updateProgressUI() {
 	var dealsLeft = Math.ceil(((cardDeckEl && cardDeckEl.children.length) || 0) / 10);
 	var narrowEmbed = document.body.classList.contains('embed-mode') && window.innerWidth < 480;
 	var completedText = narrowEmbed ? 'Done ' + completed + '/8' : 'Completed ' + completed + '/8';
-	var dealsText = narrowEmbed ? 'Deal ' + dealsLeft : 'Deals left ' + dealsLeft;
+	var dealsText = narrowEmbed ? 'Deals ' + dealsLeft : 'Deals left ' + dealsLeft;
 
 	var c1 = document.getElementById('completed-count');
 	var d1 = document.getElementById('deals-left');
@@ -560,21 +560,6 @@ function measureEmbedPlayfieldHeight() {
 	return Math.max(200, Math.min(720, h));
 }
 
-function syncEmbedStageHeight() {
-	if (!document.body.classList.contains('embed-mode') || !document.body.classList.contains('playing')) {
-		return;
-	}
-	var stage = document.getElementById('game-stage');
-	var pf = document.getElementById('playfield');
-	if (!stage || !pf) {
-		return;
-	}
-	var h = Math.ceil(pf.getBoundingClientRect().height);
-	if (h > 20) {
-		stage.style.height = h + 'px';
-	}
-}
-
 function scaleGameStage() {
 	var vw = window.innerWidth;
 	var vh = window.innerHeight;
@@ -652,14 +637,17 @@ function scaleGameStage() {
 			designH = 280;
 		}
 		scale = Math.min(scaleW, availH / designH, narrowPlay ? 1.2 : 1.35);
-		while (designH > 280 && scale + 0.008 < scaleW) {
+		while (designH > 240 && scale + 0.008 < scaleW) {
 			var nextH = designH - 16;
-			var tryScale = Math.min(scaleW, availH / nextH, 1.2);
+			var tryScale = Math.min(scaleW, availH / nextH, narrowPlay ? 1.2 : 1.35);
 			if (tryScale <= scale + 0.002) {
 				break;
 			}
 			designH = nextH;
 			scale = tryScale;
+		}
+		if (scaleW > 0 && measuredH > 0 && measuredH * scaleW <= availH * 1.02) {
+			scale = Math.min(scaleW, narrowPlay ? 1.2 : 1.35);
 		}
 	} else {
 		if (embedPlay && narrowPlay) {
@@ -703,7 +691,6 @@ function scaleGameStage() {
 			if (cardDeck && typeof applyColumnHeights === 'function') {
 				applyColumnHeights();
 			}
-			syncEmbedStageHeight();
 		});
 	}
 }
@@ -749,7 +736,6 @@ function refineGameStageScale() {
 		if (Math.abs(next - cur) > 0.005) {
 			document.documentElement.style.setProperty('--board-scale', String(next));
 		}
-		syncEmbedStageHeight();
 		return;
 	}
 	var topbar = document.getElementById('game-topbar');
