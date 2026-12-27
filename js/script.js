@@ -733,6 +733,7 @@ function applyEmbedMode() {
 		return;
 	}
 	document.body.classList.add('embed-mode');
+	document.documentElement.classList.add('embed-root');
 	var seo = document.getElementById('seo-content');
 	if (seo) {
 		seo.style.display = 'none';

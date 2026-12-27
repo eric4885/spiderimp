@@ -1713,6 +1713,13 @@ body.compact-ui .site-footer {
 }
 
 /* Embed in spiderimp.com iframe: column flex shell, board centered in middle */
+html.embed-root,
+html.embed-root body.embed-mode {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
 body.embed-mode {
 	width: 100%;
 	max-width: 100%;
@@ -1757,6 +1764,23 @@ body.embed-mode.playing .topbar-left {
 	gap: 4px;
 }
 
+body.embed-mode.playing .score,
+body.embed-mode.playing .timer,
+body.embed-mode.playing .btn-pause {
+	border: none;
+	background: transparent;
+	box-shadow: none;
+	padding: 1px 2px;
+	font-size: 10px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+body.embed-mode.playing .progress-badges span {
+	border: none;
+	background: rgba(0, 0, 0, 0.25);
+}
+
 body.embed-mode.playing .game-hud {
 	flex: 1 1 auto;
 	display: flex;
@@ -1770,9 +1794,10 @@ body.embed-mode.playing .game-hud {
 
 body.embed-mode.playing #game-stage {
 	position: relative;
-	flex: 1 1 auto;
-	min-height: 0;
+	flex: 0 0 auto;
 	width: 100%;
+	min-height: 0;
+	height: auto;
 	left: auto;
 	right: auto;
 	top: auto;
@@ -1784,6 +1809,10 @@ body.embed-mode.playing #game-stage {
 	pointer-events: auto;
 	background: transparent;
 	padding-top: 0;
+}
+
+body.embed-mode.playing .control-panel {
+	margin-top: auto;
 }
 
 body.embed-mode.playing .playfield {

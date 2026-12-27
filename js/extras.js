@@ -546,18 +546,51 @@ function cleanCardHtml(html) {
 	return wrap.innerHTML;
 }
 
+function measureEmbedPlayfieldHeight() {
+	var off = document.querySelector('.playfield .offside');
+	var wrap = document.querySelector('.playfield .wrapper');
+	if (!off || !wrap) {
+		return 0;
+	}
+	var h = (off.offsetHeight || 0) + 6;
+	var cols = wrap.querySelectorAll('.column');
+	for (var i = 0; i < cols.length; i++) {
+		h = Math.max(h, (off.offsetHeight || 0) + cols[i].offsetHeight + 8);
+	}
+	return Math.max(200, Math.min(720, h));
+}
+
+function syncEmbedStageHeight() {
+	if (!document.body.classList.contains('embed-mode') || !document.body.classList.contains('playing')) {
+		return;
+	}
+	var stage = document.getElementById('game-stage');
+	var pf = document.getElementById('playfield');
+	if (!stage || !pf) {
+		return;
+	}
+	var h = Math.ceil(pf.getBoundingClientRect().height);
+	if (h > 20) {
+		stage.style.height = h + 'px';
+	}
+}
+
 function scaleGameStage() {
 	var vw = window.innerWidth;
 	var vh = window.innerHeight;
+	var embedPlay = document.body.classList.contains('embed-mode');
 	if (window.visualViewport) {
 		vw = Math.min(vw, window.visualViewport.width);
 		vh = Math.min(vh, window.visualViewport.height);
+	}
+	if (embedPlay && window.visualViewport) {
+		vw = window.visualViewport.width;
+		vh = window.visualViewport.height;
 	}
 
 	var landscape = vw >= vh;
 	var shortPlay = vh < 520;
 	var narrowPlay = vw < 720;
-	var embedPlay = document.body.classList.contains('embed-mode');
 	// Phone landscape: always use the compact chrome layout
 	var landscapePlay = landscape && (shortPlay || vw < 1100);
 
@@ -613,11 +646,12 @@ function scaleGameStage() {
 	var scale;
 	var embedPlaying = embedPlay && document.body.classList.contains('playing');
 	if (embedPlaying) {
-		designH = narrowPlay ? 380 : 480;
-		if (vw < 420) {
-			designH = 340;
+		var measuredH = measureEmbedPlayfieldHeight();
+		designH = measuredH > 0 ? measuredH : narrowPlay ? 320 : 420;
+		if (vw < 420 && measuredH === 0) {
+			designH = 280;
 		}
-		scale = Math.min(scaleW, availH / designH, 1.2);
+		scale = Math.min(scaleW, availH / designH, narrowPlay ? 1.2 : 1.35);
 		while (designH > 280 && scale + 0.008 < scaleW) {
 			var nextH = designH - 16;
 			var tryScale = Math.min(scaleW, availH / nextH, 1.2);
@@ -650,7 +684,8 @@ function scaleGameStage() {
 	if (landscapePlay && !embedPlaying) {
 		scale = Math.min(scale, scaleH);
 	}
-	scale = Math.max(0.28, Math.min(1.15, scale));
+	var scaleCap = embedPlaying ? 1.35 : 1.15;
+	scale = Math.max(0.28, Math.min(scaleCap, scale));
 
 	var uiScale = Math.max(0.55, Math.min(1, landscapePlay ? Math.min(scale, 0.78) : shortPlay ? Math.min(scale, 0.88) : scale));
 	if (embedPlay) {
@@ -668,6 +703,7 @@ function scaleGameStage() {
 			if (cardDeck && typeof applyColumnHeights === 'function') {
 				applyColumnHeights();
 			}
+			syncEmbedStageHeight();
 		});
 	}
 }
@@ -713,6 +749,7 @@ function refineGameStageScale() {
 		if (Math.abs(next - cur) > 0.005) {
 			document.documentElement.style.setProperty('--board-scale', String(next));
 		}
+		syncEmbedStageHeight();
 		return;
 	}
 	var topbar = document.getElementById('game-topbar');
