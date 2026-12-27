@@ -1778,11 +1778,12 @@ body.embed-mode.playing #game-stage {
 	top: auto;
 	bottom: auto;
 	display: flex !important;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: center;
 	overflow: hidden;
 	pointer-events: auto;
 	background: transparent;
+	padding-top: 0;
 }
 
 body.embed-mode.playing .playfield {
@@ -1791,7 +1792,7 @@ body.embed-mode.playing .playfield {
 	top: auto;
 	margin: 0 auto;
 	transform: scale(var(--board-scale, 1));
-	transform-origin: center center;
+	transform-origin: top center;
 }
 
 body.embed-mode.playing .control-panel {

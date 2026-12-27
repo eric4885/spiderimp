@@ -254,8 +254,9 @@ var GameSave = (function() {
 function updateProgressUI() {
 	var completed = Math.floor((dropout && dropout.children.length) / 13) || 0;
 	var dealsLeft = Math.ceil(((cardDeckEl && cardDeckEl.children.length) || 0) / 10);
-	var completedText = 'Completed ' + completed + '/8';
-	var dealsText = 'Deals left ' + dealsLeft;
+	var narrowEmbed = document.body.classList.contains('embed-mode') && window.innerWidth < 480;
+	var completedText = narrowEmbed ? 'Done ' + completed + '/8' : 'Completed ' + completed + '/8';
+	var dealsText = narrowEmbed ? 'Deal ' + dealsLeft : 'Deals left ' + dealsLeft;
 
 	var c1 = document.getElementById('completed-count');
 	var d1 = document.getElementById('deals-left');
@@ -675,30 +676,42 @@ function refineGameStageScale() {
 	if (document.body.classList.contains('embed-mode') && document.body.classList.contains('playing')) {
 		var pf = document.getElementById('playfield');
 		var panel = document.querySelector('.control-panel');
+		var stage = document.getElementById('game-stage');
 		var vw = window.innerWidth;
+		var vh = window.innerHeight;
 		if (window.visualViewport) {
 			vw = Math.min(vw, window.visualViewport.width);
+			vh = Math.min(vh, window.visualViewport.height);
 		}
-		if (!pf || !panel || pf.offsetParent === null) {
+		if (!pf || !panel || !stage || pf.offsetParent === null) {
 			return;
 		}
+		var padX = vw < 720 ? 0 : 12;
+		var scaleW = (vw - padX * 2) / 1000;
 		var rect = pf.getBoundingClientRect();
 		var cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--board-scale')) || 1;
 		var panelTop = panel.getBoundingClientRect().top;
+		var stageTop = stage.getBoundingClientRect().top;
+		var next = cur;
 		if (rect.width > vw - 4) {
-			var nextW = Math.min(cur, cur * ((vw - 6) / rect.width));
-			if (Math.abs(nextW - cur) > 0.005) {
-				document.documentElement.style.setProperty('--board-scale', String(nextW));
-			}
+			next = Math.min(next, cur * ((vw - 6) / rect.width));
 		}
 		if (rect.bottom > panelTop - 2 && rect.height > 0) {
 			var shrink = (panelTop - rect.top - 4) / rect.height;
 			if (shrink > 0.5 && shrink < cur) {
-				var nextH = Math.max(0.28, Math.min(cur, cur * shrink));
-				if (Math.abs(nextH - cur) > 0.005) {
-					document.documentElement.style.setProperty('--board-scale', String(nextH));
-				}
+				next = Math.max(0.28, Math.min(next, cur * shrink));
 			}
+		}
+		var vertRoom = panelTop - stageTop - 6;
+		if (rect.height > 0 && vertRoom > rect.height + 12 && cur >= scaleW * 0.95) {
+			var grow = Math.min(scaleW, 1.2, cur * (vertRoom / rect.height));
+			if (grow > next + 0.005) {
+				next = grow;
+			}
+		}
+		next = Math.max(0.28, Math.min(1.2, Math.min(next, scaleW)));
+		if (Math.abs(next - cur) > 0.005) {
+			document.documentElement.style.setProperty('--board-scale', String(next));
 		}
 		return;
 	}
