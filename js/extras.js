@@ -636,18 +636,20 @@ function scaleGameStage() {
 		if (vw < 420 && measuredH === 0) {
 			designH = 280;
 		}
-		scale = Math.min(scaleW, availH / designH, narrowPlay ? 1.2 : 1.35);
-		while (designH > 240 && scale + 0.008 < scaleW) {
+		var embedScaleCap = narrowPlay ? 1.2 : 1.02;
+		var embedWidthScale = narrowPlay ? scaleW : scaleW * 0.92;
+		scale = Math.min(embedWidthScale, availH / designH, embedScaleCap);
+		while (designH > 240 && scale + 0.008 < embedWidthScale) {
 			var nextH = designH - 16;
-			var tryScale = Math.min(scaleW, availH / nextH, narrowPlay ? 1.2 : 1.35);
+			var tryScale = Math.min(embedWidthScale, availH / nextH, embedScaleCap);
 			if (tryScale <= scale + 0.002) {
 				break;
 			}
 			designH = nextH;
 			scale = tryScale;
 		}
-		if (scaleW > 0 && measuredH > 0 && measuredH * scaleW <= availH * 1.02) {
-			scale = Math.min(scaleW, narrowPlay ? 1.2 : 1.35);
+		if (narrowPlay && scaleW > 0 && measuredH > 0 && measuredH * scaleW <= availH * 1.02) {
+			scale = Math.min(scaleW, 1.2);
 		}
 	} else {
 		if (embedPlay && narrowPlay) {
@@ -672,7 +674,7 @@ function scaleGameStage() {
 	if (landscapePlay && !embedPlaying) {
 		scale = Math.min(scale, scaleH);
 	}
-	var scaleCap = embedPlaying ? 1.35 : 1.15;
+	var scaleCap = embedPlaying ? (narrowPlay ? 1.2 : 1.02) : 1.15;
 	scale = Math.max(0.28, Math.min(scaleCap, scale));
 
 	var uiScale = Math.max(0.55, Math.min(1, landscapePlay ? Math.min(scale, 0.78) : shortPlay ? Math.min(scale, 0.88) : scale));
@@ -731,14 +733,9 @@ function refineGameStageScale() {
 				next = Math.max(0.28, Math.min(next, cur * shrink));
 			}
 		}
-		var vertRoom = panelTop - stageTop - 6;
-		if (rect.height > 0 && vertRoom > rect.height + 12 && cur >= scaleW * 0.95) {
-			var grow = Math.min(scaleW, 1.2, cur * (vertRoom / rect.height));
-			if (grow > next + 0.005) {
-				next = grow;
-			}
-		}
-		next = Math.max(0.28, Math.min(1.2, Math.min(next, scaleW)));
+		var embedDesk = vw >= 720;
+		var refineCap = embedDesk ? Math.min(scaleW * 0.92, 1.02) : Math.min(scaleW, 1.2);
+		next = Math.max(0.28, Math.min(refineCap, next));
 		if (Math.abs(next - cur) > 0.005) {
 			document.documentElement.style.setProperty('--board-scale', String(next));
 		}
