@@ -719,6 +719,12 @@ function refineGameStageScale() {
 		if (rect.width > vw - 4) {
 			next = Math.min(next, cur * ((vw - 6) / rect.width));
 		}
+		if (rect.left < -2 || rect.right > vw + 2) {
+			var spill = Math.max(-rect.left, rect.right - vw, 0);
+			if (spill > 0 && rect.width > spill * 2) {
+				next = Math.min(next, cur * ((rect.width - spill * 2 - 4) / rect.width));
+			}
+		}
 		if (rect.bottom > panelTop - 2 && rect.height > 0) {
 			var shrink = (panelTop - rect.top - 4) / rect.height;
 			if (shrink > 0.5 && shrink < cur) {
@@ -759,6 +765,12 @@ function refineGameStageScale() {
 	var next = cur;
 	if (rect.width > vw - 2) {
 		next = Math.min(next, cur * ((vw - 6) / rect.width));
+	}
+	if (rect.left < -2 || rect.right > vw + 2) {
+		var spillOut = Math.max(-rect.left, rect.right - vw, 0);
+		if (spillOut > 0 && rect.width > spillOut * 2) {
+			next = Math.min(next, cur * ((rect.width - spillOut * 2 - 4) / rect.width));
+		}
 	}
 	// Keep tableau above the bottom control bar (critical in landscape)
 	if (panel && panel.style.display !== 'none' && panel.offsetHeight) {

@@ -56,11 +56,11 @@ body.playing #game-stage {
 
 .playfield {
 	position: absolute;
-	left: 50%;
+	left: calc(50% - 500px * var(--board-scale, 1));
 	top: 52px;
 	width: 1000px;
-	transform: translateX(-50%) scale(var(--board-scale, 1));
-	transform-origin: top center;
+	transform: scale(var(--board-scale, 1));
+	transform-origin: top left;
 	pointer-events: none;
 }
 
@@ -1814,12 +1814,13 @@ body.embed-mode.playing #game-stage {
 
 body.embed-mode.playing .playfield {
 	position: relative;
-	left: 50%;
+	left: auto;
 	top: auto;
 	width: 1000px;
 	max-width: none;
 	margin: 0;
-	transform: translateX(-50%) scale(var(--board-scale, 1));
+	flex-shrink: 0;
+	transform: scale(var(--board-scale, 1));
 	transform-origin: center center;
 }
 
