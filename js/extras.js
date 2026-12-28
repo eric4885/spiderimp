@@ -636,8 +636,8 @@ function scaleGameStage() {
 		if (vw < 420 && measuredH === 0) {
 			designH = 280;
 		}
-		var embedScaleCap = narrowPlay ? 1.2 : 1.02;
-		var embedWidthScale = narrowPlay ? scaleW : scaleW * 0.92;
+		var embedScaleCap = narrowPlay ? 1.2 : 0.96;
+		var embedWidthScale = narrowPlay ? scaleW : scaleW * 0.86;
 		scale = Math.min(embedWidthScale, availH / designH, embedScaleCap);
 		while (designH > 240 && scale + 0.008 < embedWidthScale) {
 			var nextH = designH - 16;
@@ -674,7 +674,7 @@ function scaleGameStage() {
 	if (landscapePlay && !embedPlaying) {
 		scale = Math.min(scale, scaleH);
 	}
-	var scaleCap = embedPlaying ? (narrowPlay ? 1.2 : 1.02) : 1.15;
+	var scaleCap = embedPlaying ? (narrowPlay ? 1.2 : 0.96) : 1.15;
 	scale = Math.max(0.28, Math.min(scaleCap, scale));
 
 	var uiScale = Math.max(0.55, Math.min(1, landscapePlay ? Math.min(scale, 0.78) : shortPlay ? Math.min(scale, 0.88) : scale));
@@ -734,7 +734,7 @@ function refineGameStageScale() {
 			}
 		}
 		var embedDesk = vw >= 720;
-		var refineCap = embedDesk ? Math.min(scaleW * 0.92, 1.02) : Math.min(scaleW, 1.2);
+		var refineCap = embedDesk ? Math.min(scaleW * 0.86, 0.96) : Math.min(scaleW, 1.2);
 		next = Math.max(0.28, Math.min(refineCap, next));
 		if (Math.abs(next - cur) > 0.005) {
 			document.documentElement.style.setProperty('--board-scale', String(next));

@@ -1809,7 +1809,7 @@ body.embed-mode.playing #game-stage {
 	overflow: hidden;
 	pointer-events: auto;
 	background: transparent;
-	padding-top: 2px;
+	padding-top: 0;
 }
 
 body.embed-mode.playing .playfield {
@@ -1856,6 +1856,24 @@ body.embed-mode.playing .control-panel button {
 	margin: 0;
 	font-size: 12px;
 	padding: 0 4px;
+}
+
+@media (min-width: 720px) {
+	body.embed-mode.playing .playfield {
+		margin-top: -5px;
+	}
+
+	body.embed-mode.playing .control-panel {
+		padding: 2px 10px 3px;
+		min-height: 0;
+	}
+
+	body.embed-mode.playing .control-panel button {
+		height: 22px;
+		font-size: 11px;
+		line-height: 1.1;
+		outline-offset: -2px;
+	}
 }
 
 body.embed-mode .control-panel .btnFaq {
