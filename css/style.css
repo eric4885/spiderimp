@@ -1884,7 +1884,8 @@ body.embed-mode.playing .source {
 }
 
 body.embed-mode.playing .foundation-area {
-	left: 128px;
+	/* ~1 card width clear of scaled stock (38px + 130×0.82) + gap */
+	left: 236px;
 	top: 8px;
 	height: 104px;
 	transform: scale(0.82);
