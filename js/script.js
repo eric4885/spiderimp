@@ -159,6 +159,10 @@ function refreshDailyStatus() {
 			var secs = (best.time || 0) % 60;
 			var timeStr = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
 			el.textContent = 'Today\'s daily (' + modeLabel + ') best: ' + best.moves + ' moves · ' + timeStr;
+		} else if (document.body.classList.contains('embed-mode')) {
+			el.innerHTML =
+				'<span class="daily-title">Daily Challenge · ' + DailyChallenge.formatShortDate(dateKey) + ' · ' + modeLabel + '</span>' +
+				'<span class="daily-sub">Same deal for everyone today</span>';
 		} else {
 			el.textContent = 'Daily Challenge · ' + DailyChallenge.formatShortDate(dateKey) +
 				' · ' + modeLabel + ' — same deal for everyone today';
