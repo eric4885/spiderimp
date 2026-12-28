@@ -180,6 +180,9 @@ function CardDealer() {
 		var y = typeof top === 'number' ? top : 80;
 		if (document.body.classList.contains('embed-mode')) {
 			el.classList.add('message-embed');
+			if (typeof syncEmbedMessageInset === 'function') {
+				syncEmbedMessageInset();
+			}
 		} else {
 			x = Math.max(10, Math.min(x, vw - 260));
 			y = Math.max(10, Math.min(y, window.innerHeight - 60));

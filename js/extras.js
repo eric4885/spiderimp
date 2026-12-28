@@ -546,6 +546,19 @@ function cleanCardHtml(html) {
 	return wrap.innerHTML;
 }
 
+function syncEmbedMessageInset() {
+	if (!document.body.classList.contains('embed-mode')) {
+		return;
+	}
+	var panel = document.querySelector('.control-panel');
+	var inset = 48;
+	if (panel && panel.offsetParent !== null && panel.getBoundingClientRect) {
+		var panelTop = panel.getBoundingClientRect().top;
+		inset = Math.max(44, Math.round(window.innerHeight - panelTop + 8));
+	}
+	document.documentElement.style.setProperty('--embed-message-bottom', inset + 'px');
+}
+
 function measureEmbedPlayfieldHeight() {
 	var off = document.querySelector('.playfield .offside');
 	var wrap = document.querySelector('.playfield .wrapper');
@@ -636,21 +649,13 @@ function scaleGameStage() {
 		if (vw < 420 && measuredH === 0) {
 			designH = 280;
 		}
-		var embedScaleCap = narrowPlay ? 1.22 : 0.98;
-		var embedWidthScale = narrowPlay ? scaleW : scaleW * 0.86;
-		var embedHeightScale = availH / (designH * (narrowPlay ? 0.96 : 0.9));
-		scale = Math.min(embedWidthScale, embedHeightScale, embedScaleCap);
-		while (designH > 240 && scale + 0.008 < embedWidthScale) {
-			var nextH = designH - 16;
-			var tryScale = Math.min(embedWidthScale, availH / nextH, embedScaleCap);
-			if (tryScale <= scale + 0.002) {
-				break;
-			}
-			designH = nextH;
-			scale = tryScale;
-		}
-		if (narrowPlay && scaleW > 0 && measuredH > 0 && measuredH * scaleW <= availH * 1.08) {
-			scale = Math.min(scaleW, 1.22);
+		var layoutH = Math.max(200, measuredH > 0 ? measuredH : designH);
+		var heightFit = (availH - 6) / layoutH;
+		var widthFit = scaleW;
+		var embedScaleCap = narrowPlay ? Math.min(scaleW * 1.02, 1.25) : Math.min(scaleW * 1.02, 1.12);
+		scale = Math.min(widthFit, heightFit, embedScaleCap);
+		if (measuredH > 0 && layoutH * widthFit <= availH - 4) {
+			scale = Math.min(widthFit, embedScaleCap);
 		}
 	} else {
 		if (embedPlay && narrowPlay) {
@@ -675,7 +680,7 @@ function scaleGameStage() {
 	if (landscapePlay && !embedPlaying) {
 		scale = Math.min(scale, scaleH);
 	}
-	var scaleCap = embedPlaying ? (narrowPlay ? 1.22 : 0.98) : 1.15;
+	var scaleCap = embedPlaying ? (narrowPlay ? Math.min(scaleW * 1.02, 1.25) : Math.min(scaleW * 1.02, 1.12)) : 1.15;
 	scale = Math.max(0.28, Math.min(scaleCap, scale));
 
 	var uiScale = Math.max(0.55, Math.min(1, landscapePlay ? Math.min(scale, 0.78) : shortPlay ? Math.min(scale, 0.88) : scale));
@@ -686,6 +691,7 @@ function scaleGameStage() {
 	document.documentElement.style.setProperty('--ui-scale', String(uiScale));
 	document.documentElement.style.setProperty('--playfield-top', topChrome + 'px');
 	document.body.classList.toggle('compact-ui', scale < 0.92 || narrowPlay || shortPlay || landscapePlay);
+	syncEmbedMessageInset();
 
 	if (!scaleGameStage._raf) {
 		scaleGameStage._raf = window.requestAnimationFrame(function() {
@@ -735,15 +741,20 @@ function refineGameStageScale() {
 			}
 		}
 		var embedDesk = vw >= 720;
-		var refineCap = embedDesk ? Math.min(scaleW * 0.86, 0.98) : Math.min(scaleW, 1.22);
-		var vertGap = panelTop - rect.top - 6;
-		if (rect.height > 0 && vertGap > rect.height + 16 && next < refineCap - 0.008) {
-			var grow = Math.min(refineCap, next * (vertGap / rect.height));
-			if (grow > next + 0.004) {
-				next = grow;
+		var refineCap = embedDesk ? Math.min(scaleW * 1.02, 1.12) : Math.min(scaleW * 1.02, 1.25);
+		var unscaledH = cur > 0 ? rect.height / cur : 0;
+		var roomTop = stageTop;
+		var vertRoom = panelTop - roomTop - 8;
+		if (unscaledH > 0 && vertRoom > 0) {
+			var fitScale = Math.min(refineCap, vertRoom / unscaledH);
+			if (fitScale > next + 0.004) {
+				next = Math.min(refineCap, fitScale);
+			} else if (fitScale < next - 0.008) {
+				next = Math.max(0.28, fitScale);
 			}
 		}
 		next = Math.max(0.28, Math.min(refineCap, next));
+		syncEmbedMessageInset();
 		if (Math.abs(next - cur) > 0.005) {
 			document.documentElement.style.setProperty('--board-scale', String(next));
 		}
