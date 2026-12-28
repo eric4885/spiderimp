@@ -1858,6 +1858,48 @@ body.embed-mode.playing .control-panel button {
 	padding: 0 4px;
 }
 
+/* Tighter stock row + shorter gap to tableau (embed iframe) */
+body.embed-mode.playing .offside {
+	height: 104px;
+	margin-bottom: 3px;
+}
+
+body.embed-mode.playing .stock-label {
+	left: 2px;
+	top: 50%;
+	width: 34px;
+	font-size: 9px;
+	line-height: 1.15;
+	text-align: right;
+	transform: translateY(-52%);
+	letter-spacing: 0;
+	opacity: 0.88;
+}
+
+body.embed-mode.playing .source {
+	left: 38px;
+	top: 10px;
+	transform: scale(0.82);
+	transform-origin: top left;
+}
+
+body.embed-mode.playing .foundation-area {
+	left: 128px;
+	top: 8px;
+	height: 104px;
+	transform: scale(0.82);
+	transform-origin: top left;
+}
+
+body.embed-mode.playing .wrapper .column {
+	padding-top: 22px;
+}
+
+body.embed-mode.playing .column::before {
+	top: 16px;
+	height: 92px;
+}
+
 @media (min-width: 720px) {
 	body.embed-mode.playing .playfield {
 		margin-top: -5px;
