@@ -1756,19 +1756,20 @@ body.embed-mode {
 }
 
 body.embed-mode.playing {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-columns: 1fr;
 	align-items: stretch;
-	justify-content: flex-start;
 	width: 100%;
 	max-width: 100%;
 	height: 100%;
-	min-height: 0;
+	min-height: 100%;
 	max-height: 100dvh;
 	overflow: hidden;
 }
 
 body.embed-mode.playing .game-topbar {
+	grid-row: 1;
 	position: relative;
 	flex: 0 0 auto;
 	width: 100%;
@@ -1822,18 +1823,20 @@ body.embed-mode.playing .game-hud {
 }
 
 body.embed-mode.playing #game-stage {
-	position: relative;
-	flex: 1 1 auto;
+	grid-row: 2;
+	position: relative !important;
+	inset: auto !important;
+	flex: none;
 	width: 100%;
 	min-height: 0;
 	height: auto;
 	max-height: none;
 	left: auto;
 	right: auto;
-	top: auto;
-	bottom: auto;
+	top: auto !important;
+	bottom: auto !important;
 	display: flex !important;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: center;
 	overflow: hidden;
 	pointer-events: auto;
@@ -1855,10 +1858,12 @@ body.embed-mode.playing .playfield {
 }
 
 body.embed-mode.playing .control-panel {
-	position: relative;
+	grid-row: 3;
+	position: relative !important;
 	flex: 0 0 auto;
-	left: auto;
-	bottom: auto;
+	left: auto !important;
+	right: auto;
+	bottom: auto !important;
 	width: 100%;
 	max-width: 100%;
 	margin: 0;
@@ -1931,9 +1936,27 @@ body.embed-mode.playing .column::before {
 	height: 92px;
 }
 
+body.embed-mode.playing.embed-mobile #game-stage {
+	align-items: center;
+}
+
+body.embed-mode.playing.embed-desktop .game-topbar {
+	padding: 2px 8px;
+	max-height: 40px;
+}
+
+body.embed-mode.playing.embed-desktop #game-stage {
+	align-items: flex-start;
+	padding-top: 0;
+}
+
 @media (min-width: 720px) {
 	body.embed-mode.playing .playfield {
 		margin-top: -5px;
+	}
+
+	body.embed-mode.playing.embed-desktop .playfield {
+		margin-top: -2px;
 	}
 
 	body.embed-mode.playing .control-panel {

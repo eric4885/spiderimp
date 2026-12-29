@@ -606,6 +606,8 @@ function scaleGameStage() {
 	document.body.classList.toggle('landscape-play', landscapePlay);
 	document.body.classList.toggle('short-play', shortPlay);
 	document.body.classList.toggle('narrow-play', narrowPlay);
+	document.body.classList.toggle('embed-desktop', embedPlay && vw >= 720);
+	document.body.classList.toggle('embed-mobile', embedPlay && vw < 720);
 
 	var topbar = document.getElementById('game-topbar');
 	var panel = document.querySelector('.control-panel');
@@ -667,10 +669,14 @@ function scaleGameStage() {
 		var layoutH = Math.max(200, measuredH > 0 ? measuredH : designH);
 		var heightFit = (availH - 6) / layoutH;
 		var widthFit = scaleW;
+		var embedDesk = vw >= 720;
 		var embedScaleCap = narrowPlay ? Math.min(scaleW * 1.02, 1.25) : Math.min(scaleW * 1.02, 1.12);
 		scale = Math.min(widthFit, heightFit, embedScaleCap);
 		if (measuredH > 0 && layoutH * widthFit <= availH - 4) {
 			scale = Math.min(widthFit, embedScaleCap);
+		}
+		if (embedDesk && heightFit > scale + 0.01) {
+			scale = Math.min(heightFit, embedScaleCap);
 		}
 	} else {
 		if (embedPlay && narrowPlay) {
