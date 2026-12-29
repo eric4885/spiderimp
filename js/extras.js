@@ -546,6 +546,16 @@ function cleanCardHtml(html) {
 	return wrap.innerHTML;
 }
 
+function syncPlayfieldLayoutHeight() {
+	if (!document.body.classList.contains('embed-mode') || !document.body.classList.contains('playing')) {
+		return;
+	}
+	var h = measureEmbedPlayfieldHeight();
+	if (h > 0) {
+		document.documentElement.style.setProperty('--playfield-layout-h', String(h));
+	}
+}
+
 function syncEmbedMessageInset() {
 	if (!document.body.classList.contains('embed-mode')) {
 		return;
@@ -692,6 +702,7 @@ function scaleGameStage() {
 	document.documentElement.style.setProperty('--playfield-top', topChrome + 'px');
 	document.body.classList.toggle('compact-ui', scale < 0.92 || narrowPlay || shortPlay || landscapePlay);
 	syncEmbedMessageInset();
+	syncPlayfieldLayoutHeight();
 
 	if (!scaleGameStage._raf) {
 		scaleGameStage._raf = window.requestAnimationFrame(function() {
@@ -755,8 +766,10 @@ function refineGameStageScale() {
 		}
 		next = Math.max(0.28, Math.min(refineCap, next));
 		syncEmbedMessageInset();
+		syncPlayfieldLayoutHeight();
 		if (Math.abs(next - cur) > 0.005) {
 			document.documentElement.style.setProperty('--board-scale', String(next));
+			syncPlayfieldLayoutHeight();
 		}
 		return;
 	}

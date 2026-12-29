@@ -44,6 +44,12 @@ function applyColumnHeights() {
 	for (var i = 0; i < cols.length; i++) {
 		dealer.setSuitedHeight(cols[i], limitHeight);
 	}
+	if (document.body.classList.contains('embed-mode') && typeof syncPlayfieldLayoutHeight === 'function') {
+		syncPlayfieldLayoutHeight();
+	}
+	if (document.body.classList.contains('embed-mode') && typeof refineGameStageScale === 'function') {
+		window.requestAnimationFrame(refineGameStageScale);
+	}
 }
 
 function resetTimer(seconds) {

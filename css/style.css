@@ -1821,10 +1821,11 @@ body.embed-mode.playing .game-hud {
 
 body.embed-mode.playing #game-stage {
 	position: relative;
-	flex: 1 1 auto;
+	flex: 0 0 auto;
 	width: 100%;
 	min-height: 0;
-	height: auto;
+	height: calc(var(--playfield-layout-h, 320px) * var(--board-scale, 0.4) + 2px);
+	max-height: none;
 	left: auto;
 	right: auto;
 	top: auto;
@@ -1845,6 +1846,7 @@ body.embed-mode.playing .playfield {
 	width: 1000px;
 	max-width: none;
 	margin: 0;
+	margin-bottom: calc(var(--playfield-layout-h, 320px) * (var(--board-scale, 0.4) - 1));
 	flex-shrink: 0;
 	transform: scale(var(--board-scale, 1));
 	transform-origin: top center;
