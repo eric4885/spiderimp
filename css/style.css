@@ -1860,6 +1860,7 @@ body.embed-mode.playing .control-panel {
 	width: 100%;
 	max-width: 100%;
 	margin: 0;
+	margin-top: auto;
 	transform: none !important;
 	border-radius: 0;
 	border-left: 0;
@@ -2152,10 +2153,15 @@ body.embed-mode .start-form .btn-play {
 }
 
 body.embed-mode .start-form .btn-daily {
-	background: #0a4f6b;
-	color: #e7f6ff;
-	border: none;
+	background: transparent;
+	color: #f4f0e6;
+	border: 1px solid rgba(255, 255, 255, 0.32);
 	font-weight: 600;
+}
+
+body.embed-mode .start-form .btn-daily.beaten {
+	background: rgba(10, 79, 107, 0.35);
+	border-color: rgba(126, 200, 227, 0.45);
 }
 
 body.embed-mode .start-form .btn-scores,
@@ -2167,6 +2173,39 @@ body.embed-mode .start-form .btn-resume {
 	color: #f4f0e6;
 	font-size: 13px;
 	font-weight: 600;
+}
+
+body.embed-mode .start-form,
+body.embed-mode .start-form-brand,
+body.embed-mode .start-form .title,
+body.embed-mode .start-form .game-option,
+body.embed-mode .start-form .btn-play,
+body.embed-mode .start-form .btn-daily,
+body.embed-mode .start-form .btn-scores,
+body.embed-mode .start-form .btn-howto,
+body.embed-mode .start-form .btn-stats,
+body.embed-mode .start-form .btn-resume,
+body.embed-mode .message,
+body.embed-mode .faq,
+body.embed-mode .score-board,
+body.embed-mode .stats-board,
+body.embed-mode .pause-title,
+body.embed-mode .pause-hint {
+	font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body.embed-mode .start-form-actions-primary {
+	flex-direction: column;
+	align-items: stretch;
+	width: 100%;
+}
+
+body.embed-mode .start-form .btn-play,
+body.embed-mode .start-form .btn-daily {
+	width: 100%;
+	box-sizing: border-box;
+	padding-left: 14px;
+	padding-right: 14px;
 }
 
 body.embed-mode .start-form-scroll-hint {

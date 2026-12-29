@@ -647,12 +647,15 @@ function scaleGameStage() {
 	}
 	var scaleW = (vw - padX * 2) / 1000;
 	var availH = Math.max(120, vh - topChrome - bottomChrome);
-	var stageEl = document.getElementById('game-stage');
-	if (embedPlay && stageEl && stageEl.offsetHeight) {
-		availH = Math.max(120, stageEl.clientHeight - 2);
+	var embedPlaying = embedPlay && document.body.classList.contains('playing');
+	if (embedPlaying && topbar && panel && topbar.style.display !== 'none' && panel.offsetParent !== null) {
+		var tbb = topbar.getBoundingClientRect().bottom;
+		var pbt = panel.getBoundingClientRect().top;
+		availH = Math.max(160, Math.floor(pbt - tbb - 6));
+	} else if (embedPlaying && panel && panel.offsetParent !== null) {
+		availH = Math.max(160, Math.floor(panel.getBoundingClientRect().top - 6));
 	}
 	var scale;
-	var embedPlaying = embedPlay && document.body.classList.contains('playing');
 	if (embedPlaying) {
 		var measuredH = measureEmbedPlayfieldHeight();
 		designH = measuredH > 0 ? measuredH : narrowPlay ? 320 : 420;
