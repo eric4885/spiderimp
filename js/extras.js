@@ -255,8 +255,9 @@ function updateProgressUI() {
 	var completed = Math.floor((dropout && dropout.children.length) / 13) || 0;
 	var dealsLeft = Math.ceil(((cardDeckEl && cardDeckEl.children.length) || 0) / 10);
 	var narrowEmbed = document.body.classList.contains('embed-mode') && window.innerWidth < 480;
-	var completedText = narrowEmbed ? 'Done ' + completed + '/8' : 'Completed ' + completed + '/8';
-	var dealsText = narrowEmbed ? 'Deals ' + dealsLeft : 'Deals left ' + dealsLeft;
+	var embedHud = document.body.classList.contains('embed-mode');
+	var completedText = narrowEmbed && !embedHud ? 'Done ' + completed + '/8' : 'Completed ' + completed + '/8';
+	var dealsText = embedHud ? 'Deals left ' + dealsLeft : narrowEmbed ? 'Deals ' + dealsLeft : 'Deals left ' + dealsLeft;
 
 	var c1 = document.getElementById('completed-count');
 	var d1 = document.getElementById('deals-left');
