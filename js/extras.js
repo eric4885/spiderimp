@@ -651,10 +651,11 @@ function scaleGameStage() {
 	var embedPlaying = embedPlay && document.body.classList.contains('playing');
 	if (embedPlaying && topbar && panel && topbar.style.display !== 'none' && panel.offsetParent !== null) {
 		var tbb = topbar.getBoundingClientRect().bottom;
-		var pbt = panel.getBoundingClientRect().top;
-		availH = Math.max(160, Math.floor(pbt - tbb - 6));
+		var panelH = Math.ceil(panel.getBoundingClientRect().height) || panel.offsetHeight || 44;
+		availH = Math.max(160, Math.floor(vh - tbb - panelH - 8));
 	} else if (embedPlaying && panel && panel.offsetParent !== null) {
-		availH = Math.max(160, Math.floor(panel.getBoundingClientRect().top - 6));
+		var panelHElse = Math.ceil(panel.getBoundingClientRect().height) || panel.offsetHeight || 44;
+		availH = Math.max(160, Math.floor(vh - panelHElse - 8));
 	}
 	var scale;
 	if (embedPlaying) {
@@ -758,8 +759,10 @@ function refineGameStageScale() {
 		var embedDesk = vw >= 720;
 		var refineCap = embedDesk ? Math.min(scaleW * 1.02, 1.12) : Math.min(scaleW * 1.02, 1.25);
 		var unscaledH = cur > 0 ? rect.height / cur : 0;
-		var roomTop = stageTop;
-		var vertRoom = panelTop - roomTop - 8;
+		var topbarEl = document.getElementById('game-topbar');
+		var chromeTop = topbarEl && topbarEl.style.display !== 'none' ? topbarEl.getBoundingClientRect().bottom : stageTop;
+		var panelH = panel.getBoundingClientRect().height || panel.offsetHeight || 44;
+		var vertRoom = vh - chromeTop - panelH - 10;
 		if (unscaledH > 0 && vertRoom > 0) {
 			var fitScale = Math.min(refineCap, vertRoom / unscaledH);
 			if (fitScale > next + 0.004) {
