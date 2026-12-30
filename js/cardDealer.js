@@ -198,13 +198,23 @@ function CardDealer() {
 	};
 
 	this.showFaq = function() {
-		document.getElementById('faq').style.left = '0%';
-		document.querySelector('.faq-shadow').classList.add('visible');
+		var faq = document.getElementById('faq');
+		var shadow = document.querySelector('.faq-shadow');
+		if (!faq || !shadow) {
+			return;
+		}
+		faq.style.left = '0%';
+		shadow.classList.add('visible');
 	};
 
 	this.closeFaq = function() {
-		document.getElementById('faq').style.left = '-100%';
-		document.querySelector('.faq-shadow').classList.remove('visible');
+		var faq = document.getElementById('faq');
+		var shadow = document.querySelector('.faq-shadow');
+		if (!faq || !shadow) {
+			return;
+		}
+		faq.style.left = '-100%';
+		shadow.classList.remove('visible');
 	};
 
 	this.closeScoreBoard = function() {
